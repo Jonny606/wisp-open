@@ -8,7 +8,7 @@ trailing empty lines).
 |------|------|------:|----:|-------------------------------:|
 | sum | `sum.wisp` | 76 | 170 | 76 |
 | fizz | `fizz.wisp` | 143 | 234 | 128 |
-| letters | `letters.wisp` | 136 | 227 | 124 |
+| letters | `letters.wisp` | 148 | 227 | 124 |
 | say | `say.wisp` | 151 | 250 | 135 |
 | roman | `roman.wisp` | 213 | 406 | 163 |
 | spiral | `spiral.wisp` | 161 | 238 | 158 |
@@ -16,11 +16,12 @@ trailing empty lines).
 | factors | `factors.wisp` | 173 | 315 | 160 |
 | maze | `maze.wisp` | 245 | 596 | 174 |
 | calc | `calc.wisp` | 237 | 593 | 172 |
-| **Total** | | **1867** | **3540** | **1493** |
+| **Total** | | **1879** | **3540** | **1493** |
 
 All ten programs pass the official kit `try.py` (examples + 40 random inputs
 each) and an in-process checker on 500 more random inputs per hole (200 for
-factors). Nothing was sent to the contest server.
+factors). All ten were sent to the contest server on 2026-12-26 and the server
+accepted every one: 10 holes solved, total 1879 bytes, rank 25 of 274.
 
 ## How each hole was tested
 
@@ -29,7 +30,9 @@ factors). Nothing was sent to the contest server.
 - **fizz** — official `try.py` and 503 generated cases. The first input line is
   treated as a harmless dummy rule (its word slice is empty).
 - **letters** — official `try.py` and 504 generated cases. Counts lowercase
-  ASCII letters in a map, then stable two-key sort by letter and `-count`.
+  ASCII letters in a map, then stable two-key sort by letter and `-count`. The
+  first version counted any character above `>`, so `?` was counted as a letter;
+  the fix keeps only `a` to `z`.
 - **say** — official `try.py` and 504 generated cases. Scans each line against
   a shifted copy with a space sentinel to emit run lengths and digits.
 - **roman** — official `try.py` and 505 generated cases. One ordered map holds
@@ -50,7 +53,7 @@ factors). Nothing was sent to the contest server.
 
 ## Status
 
-All ten are correct on the tested inputs. `sum` matches the current contest
-shortest. `spiral`, `factors`, `letters`, `say`, and `fizz` are close to the
-shortest listed on the scorecard. `roman`, `maze`, `calc`, and especially `life`
-are still much longer than the best programs on the standings.
+All ten are solved on the server. `sum` matches the current contest shortest.
+`spiral`, `factors`, `letters`, `say`, and `fizz` are close to the shortest
+listed on the scorecard. `roman`, `maze`, `calc`, and especially `life` are
+still much longer than the best programs on the standings.
